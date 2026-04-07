@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Math Pro - Hidden History</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="matrixCanvas"></canvas>
+
+    <div class="calculator-container">
+        <div class="calculator">
+            <div class="header-tools">
+                <button class="btn-history-toggle" onclick="openHistory()">
+                    <span>ИСТОРИЯ</span>
+                    <div class="icon-clock">🕒</div>
+                </button>
+            </div>
+
+            <div class="display">
+                <div id="previous-operand"></div>
+                <div id="current-operand">0</div>
+            </div>
+            <div class="buttons">
+                <button class="btn action" data-key="Escape">AC</button>
+                <button class="btn action" onclick="clearCurrent()">C</button>
+                <button class="btn math" data-key="s">√</button>
+                <button class="btn math" data-key="p">π</button>
+
+                <button class="btn" data-key="7">7</button>
+                <button class="btn" data-key="8">8</button>
+                <button class="btn" data-key="9">9</button>
+                <button class="btn operator" data-key="/">÷</button>
+                
+                <button class="btn" data-key="4">4</button>
+                <button class="btn" data-key="5">5</button>
+                <button class="btn" data-key="6">6</button>
+                <button class="btn operator" data-key="*">×</button>
+                
+                <button class="btn" data-key="1">1</button>
+                <button class="btn" data-key="2">2</button>
+                <button class="btn" data-key="3">3</button>
+                <button class="btn operator" data-key="-">−</button>
+                
+                <button class="btn" data-key="0">0</button>
+                <button class="btn" data-key=".">.</button>
+                <button class="btn equal" data-key="Enter">=</button>
+                <button class="btn operator" data-key="+">+</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="historyModal" class="modal-overlay" onclick="closeHistoryViaOverlay(event)">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Архив Вычислений</h3>
+                <button class="close-modal" onclick="closeHistory()">×</button>
+            </div>
+            <div id="history-list">
+                </div>
+            <div class="modal-footer">
+                <button class="btn-clear-history" onclick="clearHistory()">Очистить архив</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
